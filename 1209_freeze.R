@@ -17,8 +17,8 @@ library(qgraph)
 library(mclust) #used for adjusted rand index (ari) against theoretical benchmarks
 
 #load helper functions for occupied clusters (t) and count bayes factors
-stopifnot(file.exists("~/Desktop/thesis/T_functions.R"))
-source("~/Desktop/thesis/T_functions.R")
+stopifnot(file.exists("T_functions.R"))
+source("T_functions.R")
 
 cat("R version:      ", R.version.string, "\n")
 cat("bgms version:   ", as.character(packageVersion("bgms")), "\n")
@@ -31,7 +31,7 @@ if (!dir.exists(output_dir)) dir.create(output_dir)
 #2. data loading and quality checks
 #------------------------------------------------------------------------------
 #check local filename (e.g., decoy_data_5.RDS vs decoy_data_5(1).RDS); replace when unblinding
-data_path <- "/Users/zhouxun/Desktop/thesis/r_git/data_thesis/decoy_data_5.RDS"
+data_path <- "decoy_data_5.RDS"
 stopifnot(file.exists(data_path))
 raw_data <- readRDS(data_path)
 
